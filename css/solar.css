@@ -1,0 +1,152 @@
+/* =========================================
+   태양계 페이지 전용 스타일 (solar-system.html)
+   공통 스타일은 style.css, 이 파일은 그 뒤에 불러옵니다.
+   ========================================= */
+
+/* ---------- 1. 행성 색 (그림 전용) ---------- */
+:root {
+  --sun: #ffb703;
+  --mercury: #9c9c9c;
+  --venus: #e3c07a;
+  --earth: #3b82f6;
+  --mars: #c1440e;
+  --jupiter: #d8a26b;
+  --saturn: #e8d29a;
+  --uranus: #7fdbe6;
+  --neptune: #3d5fd9;
+}
+
+/* ---------- 2. 히어로: 태양 그림 ---------- */
+.sun {
+  position: absolute;
+  right: 40px;
+  top: 30px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fff3b0, var(--sun) 45%, #c2410c 100%);
+  box-shadow: 0 0 80px rgba(255, 183, 3, .45);
+}
+
+/* ---------- 3. 태양 소개 박스 ---------- */
+.sun-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+.sun-box .dot {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fff3b0, var(--sun) 50%, #c2410c);
+  box-shadow: 0 0 30px rgba(255, 183, 3, .4);
+}
+.sun-box p { color: var(--muted); }
+.sun-box b { color: var(--text); }
+
+/* ---------- 4. 행성 카드 ---------- */
+.planet-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+}
+.planet-card { display: flex; flex-direction: column; gap: 6px; }
+.planet-card .ball {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: inset -8px -6px 12px rgba(0, 0, 0, .55);
+  margin-bottom: 4px;
+}
+.planet-card h3 { margin: 0; display: flex; align-items: baseline; gap: 8px; }
+.planet-card h3 small {
+  font-size: .75rem;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.planet-card .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag {
+  font-size: .75rem;
+  color: var(--accent-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.ball.mercury { background: var(--mercury); }
+.ball.venus   { background: var(--venus); }
+.ball.earth   { background: radial-gradient(circle at 35% 35%, #4ade80 20%, var(--earth) 55%); }
+.ball.mars    { background: var(--mars); }
+.ball.jupiter { background: repeating-linear-gradient(0deg, var(--jupiter) 0 6px, #b07a4a 6px 10px); }
+.ball.saturn  { background: var(--saturn); outline: 2px solid rgba(232, 210, 154, .5); outline-offset: 4px; }
+.ball.uranus  { background: var(--uranus); }
+.ball.neptune { background: var(--neptune); }
+
+/* ---------- 5. 행성 분류 카드 ---------- */
+.type-card .members { color: var(--accent-2); font-weight: 600; }
+.type-card ul { margin: 8px 0 0 18px; color: var(--muted); font-size: .93rem; }
+
+/* 지구형 / 목성형 전환 (js/solar-tabs.js) */
+.type-block { cursor: pointer; transition: opacity .25s; }
+.type-block:not(.dim) .type-card { border-color: var(--accent); }
+.type-block.dim { opacity: .4; }
+.type-block.dim:hover { opacity: .7; }
+.planet-card[hidden] { display: none; }
+
+/* 행성 카드를 누르면 문제 팝업 (js/planet-quiz.js) */
+.planet-card { cursor: pointer; }
+.planet-card:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.planet-card .quiz-hint {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--accent-2);
+}
+/* 행성 카드 누를 때 연출 (js/sfx.js 효과음과 함께) */
+.planet-card .ball { position: relative; }
+.planet-card.sfx { border-color: var(--accent-2); transform: scale(.97); }
+.planet-card.sfx .ball::before,
+.planet-card.sfx .ball::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent-2);
+  animation: sfx-ring .55s ease-out forwards;
+}
+.planet-card.sfx .ball::after {
+  border-color: var(--accent);
+  animation-delay: .12s;
+  opacity: 0;
+}
+@keyframes sfx-ring {
+  from { transform: scale(1); opacity: 1; }
+  to   { transform: scale(2.8); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .planet-card.sfx .ball::before,
+  .planet-card.sfx .ball::after { animation: none; }
+}
+
+.modal-head .ball {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: inset -7px -5px 10px rgba(0, 0, 0, .55);
+}
+
+/* ---------- 6. 반응형: 좁은 화면 ---------- */
+@media (max-width: 900px) {
+  .sun { display: none; }
+}
