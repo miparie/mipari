@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>태양계 | 우주과학 탐험</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/solar.css">
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="header-inner">
+        <a class="logo" href="index.html">🚀 우주과학 <span>탐험</span></a>
+        <nav>
+          <ul>
+            <li><a href="index.html">홈</a></li>
+            <li><a href="#sun">태양</a></li>
+            <li><a href="#types" class="type-tab" data-type="terrestrial">지구형 행성</a></li>
+            <li><a href="#types" class="type-tab" data-type="jovian">목성형 행성</a></li>
+            <li><a href="solar-3d.html">태양계 3D</a></li>
+            <li><button type="button" class="sound-toggle" id="soundToggle">🔊 소리 켬</button></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="sun"></div>
+      <small>SOLAR SYSTEM</small>
+      <h1>태양계, 우리의 우주 동네</h1>
+      <p>태양을 중심으로 8개의 행성과 위성, 소행성, 혜성이 함께 돌고 있습니다. 행성 카드를 누르면 그 행성에 대한 문제가 나와요.</p>
+    </div>
+
+    <!-- 레이아웃: 본문(2·2·1 그리드)만, 사이드바 없음 -->
+    <div class="layout no-sidebar">
+      <main class="grid-221">
+
+        <!-- ① 1행 왼쪽 -->
+        <section id="sun">
+          <h2>태양</h2>
+          <div class="sun-box">
+            <div class="dot"></div>
+            <p><b>태양계의 중심 별</b> — 태양계 전체 질량의 약 99.8%를 차지합니다. 중심에서 수소가 헬륨으로 바뀌는 핵융합으로 빛과 열을 냅니다. 표면 온도는 약 5,500℃입니다.</p>
+          </div>
+        </section>
+
+        <!-- ② 1행 오른쪽 -->
+        <section id="overview">
+          <h2>태양계 한눈에</h2>
+          <ul class="facts">
+            <li><b>나이</b> — 약 46억 년</li>
+            <li><b>구성</b> — 태양, 행성 8개, 왜소행성, 위성, 소행성, 혜성</li>
+            <li><b>1 AU(천문단위)</b> — 태양~지구 평균 거리, 약 1억 5천만 km</li>
+          </ul>
+        </section>
+
+        <!-- ③ 2행 왼쪽 -->
+        <section id="types" class="type-block" data-type="terrestrial">
+          <h2>지구형 행성</h2>
+          <div class="card type-card">
+            <p class="members">수성 · 금성 · 지구 · 화성</p>
+            <ul>
+              <li>크기와 질량이 작다</li>
+              <li>밀도가 크다 (암석으로 이루어짐)</li>
+              <li>위성이 없거나 적다</li>
+              <li>고리가 없다</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ④ 2행 오른쪽 -->
+        <section class="type-block" data-type="jovian">
+          <h2>목성형 행성</h2>
+          <div class="card type-card">
+            <p class="members">목성 · 토성 · 천왕성 · 해왕성</p>
+            <ul>
+              <li>크기와 질량이 크다</li>
+              <li>밀도가 작다 (기체·얼음이 많음)</li>
+              <li>위성이 많다</li>
+              <li>고리가 있다</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ⑤ 3행 가로 전체: 행성 카드 (누르면 문제 팝업) -->
+        <section id="planets" class="full">
+          <h2 id="planetsTitle">지구형 행성 목록</h2>
+          <div class="planet-cards">
+            <div class="card planet-card" data-type="terrestrial" data-planet="mercury">
+              <div class="ball mercury"></div>
+              <h3>수성 <small>MERCURY</small></h3>
+              <div class="meta"><span class="tag">지구형</span><span class="tag">0.39 AU</span></div>
+              <p>태양에 가장 가깝고 가장 작은 행성. 대기가 거의 없어 낮과 밤의 온도 차가 큽니다.</p>
+              <span class="quiz-hint">🧩 눌러서 문제 풀기</span>
+            </div>
+            <div class="card planet-card" data-type="terrestrial" data-planet="venus">
+              <div class="ball venus"></div>
+              <h3>금성 <small>VENUS</small></h3>
+              <div class="meta"><span class="tag">지구형</span><span class="tag">0.72 AU</span></div>
+              <p>두꺼운 이산화탄소 대기의 온실 효과로 가장 뜨거운 행성입니다.</p>
+              <span class="quiz-hint">🧩 눌러서 문제 풀기</span>
+            </div>
+            <div class="card planet-card" data-type="terrestrial" data-planet="earth">
+              <div class="ball earth"></div>
+              <h3>지구 <small>EARTH</small></h3>
+              <div class="meta"><span class="tag">지구형</span><span class="tag">1 AU</span></div>
+              <p>액체 상태의 물과 생명이 있는 것으로 알려진 유일한 행성입니다.</p>
+              <span class="quiz-hint">🧩 눌러서 문제 풀기</span>
+            </div>
+            <div class="card planet-card" data-type="terrestrial" data-planet="mars">
+              <div class="ball mars"></div>
+              <h3>화성 <small>MARS</small></h3>
+              <div class="meta"><span class="tag">지구형</span><span class="tag">1.52 AU</span></div>
+              <p>산화철 때문에 붉게 보이는 행성. 태양계에서 가장 높은 화산이 있습니다.</p>
+              <span class="quiz-hint">🧩 눌러서 문제 풀기</span>
+            </div>
+            <div class="card planet-card" data-type="jovian" data-planet="jupiter">
+              <div class="ball jupiter"></div>
+              <h3>목성 <small>JUPITER</small></h3>
+              <div class="meta"><span class="tag">목성형</span><span class="tag">5.2 AU</span></div>
+              <p>태양계에서 가장 큰 행성. 거대한 폭풍인 대적점이 있습니다.</p>
+              <span class="quiz-hint">🧩 눌러서 문제 풀기</span>
+            </div>
+            <div class="card planet-card" data-type="jovian" data-planet="saturn">
+              <div class="ball saturn"></div>
+              <h3>토성 <small>SATURN</small></h3>
+              <div class="meta"><span class="tag">목성형</span><span class="tag">9.5 AU</span></div>
+              <p>얼음과 암석 조각으로 된 아름다운 고리가 있는 행성입니다.</p>
+              <span class="quiz-hint">🧩 눌러서 문제 풀기</span>
+            </div>
+            <div class="card planet-card" data-type="jovian" data-planet="uranus">
+              <div class="ball uranus"></div>
+              <h3>천왕성 <small>URANUS</small></h3>
+              <div class="meta"><span class="tag">목성형</span><span class="tag">19.2 AU</span></div>
+              <p>자전축이 거의 옆으로 누워 있어 굴러가듯 공전하는 행성입니다.</p>
+              <span class="quiz-hint">🧩 눌러서 문제 풀기</span>
+            </div>
+            <div class="card planet-card" data-type="jovian" data-planet="neptune">
+              <div class="ball neptune"></div>
+              <h3>해왕성 <small>NEPTUNE</small></h3>
+              <div class="meta"><span class="tag">목성형</span><span class="tag">30.1 AU</span></div>
+              <p>태양에서 가장 먼 행성. 태양계에서 가장 강한 바람이 붑니다.</p>
+              <span class="quiz-hint">🧩 눌러서 문제 풀기</span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <footer>&copy; 2026 우주과학 탐험</footer>
+  </div>
+
+  <!-- 가운데 팝업: 행성 문제 (js/planet-quiz.js) -->
+  <div class="modal" id="quizModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div class="ball" id="modalBall"></div>
+        <h2 id="modalTitle">행성 문제</h2>
+        <button type="button" class="modal-close" data-close aria-label="닫기">×</button>
+      </div>
+      <!-- 슬라이드형 문제 (js/quiz.js 의 renderQuizSlider 가 채움) -->
+      <div class="slider" id="modalSlider"></div>
+    </div>
+  </div>
+
+  <script src="js/questions-solar.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/solar-tabs.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/planet-quiz.js"></script>
+</body>
+</html>

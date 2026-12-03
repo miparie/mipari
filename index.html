@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우주과학 탐험</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="header-inner">
+        <a class="logo" href="index.html">🚀 우주과학 <span>탐험</span></a>
+        <nav>
+          <ul>
+            <li><a href="#intro">소개</a></li>
+            <li><a href="#topics">탐구 분야</a></li>
+            <li><a href="solar-system.html">태양계</a></li>
+            <li><a href="solar-3d.html">태양계 3D</a></li>
+            <li><a href="#facts">우주 상식</a></li>
+            <li><a href="#quiz">문제 풀기</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero" id="intro">
+      <div class="planet"></div>
+      <small>SPACE SCIENCE</small>
+      <h1>끝없는 우주, 그 비밀을 함께 탐험해요</h1>
+      <p>태양계의 행성부터 별의 일생, 은하와 블랙홀까지. 우주과학의 핵심 개념을 배우고 오른쪽 문제 카드로 실력을 확인해 보세요.</p>
+    </div>
+
+    <div class="layout">
+      <main>
+        <section id="topics">
+          <h2>탐구 분야</h2>
+          <div class="cards">
+            <a class="card card-link" href="solar-system.html">
+              <div class="icon">🪐</div>
+              <h3>태양계</h3>
+              <p>태양과 8개의 행성, 위성, 소행성, 혜성으로 이루어진 우리의 우주 동네입니다.</p>
+              <span class="more">자세히 보기 →</span>
+            </a>
+            <div class="card">
+              <div class="icon">⭐</div>
+              <h3>별의 일생</h3>
+              <p>성운에서 태어난 별은 질량에 따라 백색왜성, 중성자별, 블랙홀로 일생을 마칩니다.</p>
+            </div>
+            <div class="card">
+              <div class="icon">🌌</div>
+              <h3>은하</h3>
+              <p>수천억 개의 별이 모인 거대한 집단. 우리 은하는 막대나선은하입니다.</p>
+            </div>
+            <div class="card">
+              <div class="icon">🕳️</div>
+              <h3>블랙홀</h3>
+              <p>중력이 너무 강해 빛조차 빠져나올 수 없는 시공간의 영역입니다.</p>
+            </div>
+            <div class="card">
+              <div class="icon">🛰️</div>
+              <h3>우주 탐사</h3>
+              <p>탐사선과 우주망원경으로 먼 우주를 관측하고 새로운 사실을 밝혀냅니다.</p>
+            </div>
+            <div class="card">
+              <div class="icon">💥</div>
+              <h3>빅뱅 우주론</h3>
+              <p>약 138억 년 전 한 점에서 시작된 우주는 지금도 팽창하고 있습니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="facts">
+          <h2>알아두면 좋은 우주 상식</h2>
+          <ul class="facts">
+            <li><b>빛의 속도</b> — 초속 약 30만 km. 태양빛이 지구에 닿기까지 약 8분 20초가 걸립니다.</li>
+            <li><b>1광년</b> — 빛이 1년 동안 가는 거리로, 약 9조 4600억 km입니다.</li>
+            <li><b>가장 가까운 별</b> — 태양을 제외하면 프록시마 센타우리로, 약 4.2광년 떨어져 있습니다.</li>
+            <li><b>태양계에서 가장 큰 행성</b> — 목성. 지구가 1,300개 이상 들어갈 수 있습니다.</li>
+          </ul>
+        </section>
+      </main>
+
+      <!-- 오른쪽 사이드바: 문제 카드 (내용은 js/questions-main.js) -->
+      <aside id="quiz">
+        <h2>오늘의 우주 문제</h2>
+        <div class="score">맞힌 문제: <b id="score">0</b> / <span id="total">0</span></div>
+        <div class="quiz" id="quizList"></div>
+        <button class="reset" id="reset">다시 풀기</button>
+      </aside>
+    </div>
+
+    <footer>&copy; 2026 우주과학 탐험</footer>
+  </div>
+
+  <script src="js/questions-main.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
